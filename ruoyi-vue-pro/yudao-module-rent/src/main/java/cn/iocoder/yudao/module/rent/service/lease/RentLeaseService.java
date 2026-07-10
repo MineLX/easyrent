@@ -10,7 +10,7 @@ public interface RentLeaseService {
 
     PageResult<RentLeaseDO> getLeasePageByLandlord(Long landlordId, RentLeasePageReqVO pageReqVO);
 
-    PageResult<RentLeaseDO> getLeasePageByTenant(Long tenantId, RentLeasePageReqVO pageReqVO);
+    PageResult<RentLeaseDO> getLeasePageByRenter(Long renterId, RentLeasePageReqVO pageReqVO);
 
     void confirmCheckIn(Long id);
 

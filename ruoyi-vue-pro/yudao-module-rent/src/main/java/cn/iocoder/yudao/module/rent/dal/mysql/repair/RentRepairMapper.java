@@ -18,9 +18,9 @@ public interface RentRepairMapper extends BaseMapperX<RentRepairDO> {
                 .orderByDesc(RentRepairDO::getId));
     }
 
-    default PageResult<RentRepairDO> selectPageByTenant(Long tenantId, RentRepairPageReqVO pageReqVO) {
+    default PageResult<RentRepairDO> selectPageByRenter(Long renterId, RentRepairPageReqVO pageReqVO) {
         return selectPage(pageReqVO, new LambdaQueryWrapperX<RentRepairDO>()
-                .eq(RentRepairDO::getTenantId, tenantId)
+                .eq(RentRepairDO::getRenterId, renterId)
                 .eqIfPresent(RentRepairDO::getLeaseId, pageReqVO.getLeaseId())
                 .eqIfPresent(RentRepairDO::getStatus, pageReqVO.getStatus())
                 .orderByDesc(RentRepairDO::getId));

@@ -33,8 +33,8 @@ public class RentContractServiceImpl implements RentContractService {
     }
 
     @Override
-    public PageResult<RentContractDO> getContractPageByTenant(Long tenantId, RentContractPageReqVO pageReqVO) {
-        return rentContractMapper.selectPageByTenant(tenantId, pageReqVO);
+    public PageResult<RentContractDO> getContractPageByRenter(Long renterId, RentContractPageReqVO pageReqVO) {
+        return rentContractMapper.selectPageByRenter(renterId, pageReqVO);
     }
 
     @Override

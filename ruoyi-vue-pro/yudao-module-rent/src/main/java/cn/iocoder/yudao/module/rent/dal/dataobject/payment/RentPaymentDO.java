@@ -28,7 +28,7 @@ public class RentPaymentDO extends BaseDO {
     private Long houseId;
 
     @TableField("renter_id")
-    private Long tenantId;
+    private Long renterId;
 
     private Long landlordId;
 

@@ -19,9 +19,9 @@ public interface RentUtilityBillMapper extends BaseMapperX<RentUtilityBillDO> {
                 .orderByDesc(RentUtilityBillDO::getId));
     }
 
-    default PageResult<RentUtilityBillDO> selectPageByTenant(Long tenantId, RentUtilityBillPageReqVO pageReqVO) {
+    default PageResult<RentUtilityBillDO> selectPageByRenter(Long renterId, RentUtilityBillPageReqVO pageReqVO) {
         return selectPage(pageReqVO, new LambdaQueryWrapperX<RentUtilityBillDO>()
-                .eq(RentUtilityBillDO::getTenantId, tenantId)
+                .eq(RentUtilityBillDO::getRenterId, renterId)
                 .eqIfPresent(RentUtilityBillDO::getLeaseId, pageReqVO.getLeaseId())
                 .eqIfPresent(RentUtilityBillDO::getBillType, pageReqVO.getBillType())
                 .eqIfPresent(RentUtilityBillDO::getStatus, pageReqVO.getStatus())

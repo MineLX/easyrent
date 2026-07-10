@@ -13,7 +13,7 @@ public interface RentPaymentService {
 
     RentPaymentDO getPayment(Long id);
 
-    PageResult<RentPaymentDO> getPaymentPageByTenant(Long tenantId, RentPaymentPageReqVO pageReqVO);
+    PageResult<RentPaymentDO> getPaymentPageByRenter(Long tenantId, RentPaymentPageReqVO pageReqVO);
 
     void confirmPayment(Long id, String transactionId);
 

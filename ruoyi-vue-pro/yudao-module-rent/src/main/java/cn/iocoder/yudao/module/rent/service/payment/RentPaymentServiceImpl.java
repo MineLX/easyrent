@@ -36,7 +36,7 @@ public class RentPaymentServiceImpl implements RentPaymentService {
             throw exception(LEASE_NOT_EXISTS);
         }
         RentPaymentDO payment = BeanUtils.toBean(createReqVO, RentPaymentDO.class);
-        payment.setTenantId(tenantId);
+        payment.setRenterId(tenantId);
         payment.setLandlordId(lease.getLandlordId());
         payment.setHouseId(lease.getHouseId());
         payment.setPaymentNo("PAY" + System.currentTimeMillis());
@@ -51,8 +51,8 @@ public class RentPaymentServiceImpl implements RentPaymentService {
     }
 
     @Override
-    public PageResult<RentPaymentDO> getPaymentPageByTenant(Long tenantId, RentPaymentPageReqVO pageReqVO) {
-        return rentPaymentMapper.selectPageByTenant(tenantId, pageReqVO);
+    public PageResult<RentPaymentDO> getPaymentPageByRenter(Long tenantId, RentPaymentPageReqVO pageReqVO) {
+        return rentPaymentMapper.selectPageByRenter(tenantId, pageReqVO);
     }
 
     @Override

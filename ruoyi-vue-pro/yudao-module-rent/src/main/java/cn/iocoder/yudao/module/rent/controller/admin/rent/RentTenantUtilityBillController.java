@@ -32,7 +32,7 @@ public class RentTenantUtilityBillController {
     @Operation(summary = "获得账单列表")
     public CommonResult<PageResult<RentUtilityBillRespVO>> getUtilityBillPage(@Valid RentUtilityBillPageReqVO pageReqVO) {
         Long userId = SecurityFrameworkUtils.getLoginUserId();
-        PageResult<RentUtilityBillDO> pageResult = rentUtilityBillService.getUtilityBillPageByTenant(userId, pageReqVO);
+        PageResult<RentUtilityBillDO> pageResult = rentUtilityBillService.getUtilityBillPageByRenter(userId, pageReqVO);
         return success(BeanUtils.toBean(pageResult, RentUtilityBillRespVO.class));
     }
 

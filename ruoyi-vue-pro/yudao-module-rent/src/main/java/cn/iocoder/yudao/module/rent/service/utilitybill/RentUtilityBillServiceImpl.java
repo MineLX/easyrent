@@ -39,7 +39,7 @@ public class RentUtilityBillServiceImpl implements RentUtilityBillService {
         }
         RentUtilityBillDO bill = BeanUtils.toBean(createReqVO, RentUtilityBillDO.class);
         bill.setLandlordId(landlordId);
-        bill.setTenantId(lease.getTenantId());
+        bill.setRenterId(lease.getRenterId());
         bill.setHouseId(lease.getHouseId());
         bill.setBillNo("UB" + System.currentTimeMillis());
         bill.setStatus(RentUtilityBillStatusEnum.UNPAID.getStatus());
@@ -64,8 +64,8 @@ public class RentUtilityBillServiceImpl implements RentUtilityBillService {
     }
 
     @Override
-    public PageResult<RentUtilityBillDO> getUtilityBillPageByTenant(Long tenantId, RentUtilityBillPageReqVO pageReqVO) {
-        return rentUtilityBillMapper.selectPageByTenant(tenantId, pageReqVO);
+    public PageResult<RentUtilityBillDO> getUtilityBillPageByRenter(Long tenantId, RentUtilityBillPageReqVO pageReqVO) {
+        return rentUtilityBillMapper.selectPageByRenter(tenantId, pageReqVO);
     }
 
     @Override
@@ -91,7 +91,7 @@ public class RentUtilityBillServiceImpl implements RentUtilityBillService {
             bill.setLeaseId(leaseId);
             bill.setHouseId(lease.getHouseId());
             bill.setLandlordId(lease.getLandlordId());
-            bill.setTenantId(lease.getTenantId());
+            bill.setRenterId(lease.getRenterId());
             bill.setBillNo("UB" + System.currentTimeMillis() + i);
             bill.setBillType(i % 2 == 0 ? "WATER" : "ELECTRIC");
             bill.setPreviousReading(BigDecimal.valueOf(100 * (i + 1)));

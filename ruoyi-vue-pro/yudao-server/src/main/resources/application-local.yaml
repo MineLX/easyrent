@@ -1,9 +1,5 @@
 server:
   port: 48080
-  tomcat:
-    relaxed-query-chars: '[]|{}^&#x5c;&#x60;&quot;&lt;&gt;'
-    relaxed-path-chars: '[]|{}^&#x5c;&#x60;&quot;&lt;&gt;'
-    uri-encoding: UTF-8
 
 --- #################### 数据库相关配置 ####################
 spring:
@@ -186,6 +182,7 @@ logging:
     cn.iocoder.yudao.module.infra.dal.mysql.file.FileConfigMapper: INFO # 配置 FileConfigMapper 的日志级别为 info
     cn.iocoder.yudao.module.pay.dal.mysql: debug
     cn.iocoder.yudao.module.pay.dal.mysql.notify.PayNotifyTaskMapper: INFO # 配置 PayNotifyTaskMapper 的日志级别为 info
+    cn.iocoder.yudao.module.rent.dal.mysql: debug
     cn.iocoder.yudao.module.system.dal.mysql: debug
     cn.iocoder.yudao.module.system.dal.mysql.sms.SmsChannelMapper: INFO # 配置 SmsChannelMapper 的日志级别为 info
     cn.iocoder.yudao.module.tool.dal.mysql: debug

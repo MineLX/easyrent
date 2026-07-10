@@ -10,7 +10,7 @@ public interface RentContractService {
 
     PageResult<RentContractDO> getContractPageByLandlord(Long landlordId, RentContractPageReqVO pageReqVO);
 
-    PageResult<RentContractDO> getContractPageByTenant(Long tenantId, RentContractPageReqVO pageReqVO);
+    PageResult<RentContractDO> getContractPageByRenter(Long renterId, RentContractPageReqVO pageReqVO);
 
     void signContractByLandlord(Long id);
 

@@ -15,7 +15,7 @@ public interface RentUtilityBillService {
 
     PageResult<RentUtilityBillDO> getUtilityBillPageByLandlord(Long landlordId, RentUtilityBillPageReqVO pageReqVO);
 
-    PageResult<RentUtilityBillDO> getUtilityBillPageByTenant(Long tenantId, RentUtilityBillPageReqVO pageReqVO);
+    PageResult<RentUtilityBillDO> getUtilityBillPageByRenter(Long tenantId, RentUtilityBillPageReqVO pageReqVO);
 
     void payUtilityBill(Long id);
 

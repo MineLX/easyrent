@@ -50,7 +50,7 @@ public class RentTenantPaymentController {
     @Operation(summary = "获得支付列表")
     public CommonResult<PageResult<RentPaymentRespVO>> getPaymentPage(@Valid RentPaymentPageReqVO pageReqVO) {
         Long userId = SecurityFrameworkUtils.getLoginUserId();
-        PageResult<RentPaymentDO> pageResult = rentPaymentService.getPaymentPageByTenant(userId, pageReqVO);
+        PageResult<RentPaymentDO> pageResult = rentPaymentService.getPaymentPageByRenter(userId, pageReqVO);
         return success(BeanUtils.toBean(pageResult, RentPaymentRespVO.class));
     }
 

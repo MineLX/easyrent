@@ -18,9 +18,9 @@ public interface RentApplicationMapper extends BaseMapperX<RentApplicationDO> {
                 .orderByDesc(RentApplicationDO::getId));
     }
 
-    default PageResult<RentApplicationDO> selectPageByTenant(Long tenantId, RentApplicationPageReqVO pageReqVO) {
+    default PageResult<RentApplicationDO> selectPageByRenter(Long renterId, RentApplicationPageReqVO pageReqVO) {
         return selectPage(pageReqVO, new LambdaQueryWrapperX<RentApplicationDO>()
-                .eq(RentApplicationDO::getTenantId, tenantId)
+                .eq(RentApplicationDO::getRenterId, renterId)
                 .eqIfPresent(RentApplicationDO::getHouseId, pageReqVO.getHouseId())
                 .eqIfPresent(RentApplicationDO::getStatus, pageReqVO.getStatus())
                 .orderByDesc(RentApplicationDO::getId));

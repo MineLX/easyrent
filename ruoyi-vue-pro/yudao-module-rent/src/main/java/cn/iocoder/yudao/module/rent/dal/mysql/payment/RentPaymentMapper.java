@@ -10,9 +10,9 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface RentPaymentMapper extends BaseMapperX<RentPaymentDO> {
 
-    default PageResult<RentPaymentDO> selectPageByTenant(Long tenantId, RentPaymentPageReqVO pageReqVO) {
+    default PageResult<RentPaymentDO> selectPageByRenter(Long renterId, RentPaymentPageReqVO pageReqVO) {
         return selectPage(pageReqVO, new LambdaQueryWrapperX<RentPaymentDO>()
-                .eq(RentPaymentDO::getTenantId, tenantId)
+                .eq(RentPaymentDO::getRenterId, renterId)
                 .eqIfPresent(RentPaymentDO::getLeaseId, pageReqVO.getLeaseId())
                 .eqIfPresent(RentPaymentDO::getPaymentType, pageReqVO.getPaymentType())
                 .eqIfPresent(RentPaymentDO::getStatus, pageReqVO.getStatus())

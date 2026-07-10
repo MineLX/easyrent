@@ -37,7 +37,7 @@ public class RentRepairServiceImpl implements RentRepairService {
             throw exception(LEASE_NOT_EXISTS);
         }
         RentRepairDO repair = BeanUtils.toBean(createReqVO, RentRepairDO.class);
-        repair.setTenantId(tenantId);
+        repair.setRenterId(tenantId);
         repair.setLandlordId(lease.getLandlordId());
         repair.setHouseId(lease.getHouseId());
         repair.setStatus(RentRepairStatusEnum.PENDING.getStatus());
@@ -56,8 +56,8 @@ public class RentRepairServiceImpl implements RentRepairService {
     }
 
     @Override
-    public PageResult<RentRepairDO> getRepairPageByTenant(Long tenantId, RentRepairPageReqVO pageReqVO) {
-        return rentRepairMapper.selectPageByTenant(tenantId, pageReqVO);
+    public PageResult<RentRepairDO> getRepairPageByRenter(Long tenantId, RentRepairPageReqVO pageReqVO) {
+        return rentRepairMapper.selectPageByRenter(tenantId, pageReqVO);
     }
 
     @Override

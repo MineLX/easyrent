@@ -16,7 +16,7 @@ public interface RentRepairService {
 
     PageResult<RentRepairDO> getRepairPageByLandlord(Long landlordId, RentRepairPageReqVO pageReqVO);
 
-    PageResult<RentRepairDO> getRepairPageByTenant(Long tenantId, RentRepairPageReqVO pageReqVO);
+    PageResult<RentRepairDO> getRepairPageByRenter(Long tenantId, RentRepairPageReqVO pageReqVO);
 
     void processRepair(RentRepairProcessReqVO reqVO);
 

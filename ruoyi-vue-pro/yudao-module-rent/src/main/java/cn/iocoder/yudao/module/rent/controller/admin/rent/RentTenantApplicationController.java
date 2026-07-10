@@ -40,7 +40,7 @@ public class RentTenantApplicationController {
     @Operation(summary = "获得申请列表")
     public CommonResult<PageResult<RentApplicationRespVO>> getApplicationPage(@Valid RentApplicationPageReqVO pageReqVO) {
         Long userId = SecurityFrameworkUtils.getLoginUserId();
-        PageResult<RentApplicationDO> pageResult = rentApplicationService.getApplicationPageByTenant(userId, pageReqVO);
+        PageResult<RentApplicationDO> pageResult = rentApplicationService.getApplicationPageByRenter(userId, pageReqVO);
         return success(BeanUtils.toBean(pageResult, RentApplicationRespVO.class));
     }
 

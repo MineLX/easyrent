@@ -40,7 +40,7 @@ public class RentTenantRepairController {
     @Operation(summary = "获得报修列表")
     public CommonResult<PageResult<RentRepairRespVO>> getRepairPage(@Valid RentRepairPageReqVO pageReqVO) {
         Long userId = SecurityFrameworkUtils.getLoginUserId();
-        PageResult<RentRepairDO> pageResult = rentRepairService.getRepairPageByTenant(userId, pageReqVO);
+        PageResult<RentRepairDO> pageResult = rentRepairService.getRepairPageByRenter(userId, pageReqVO);
         return success(BeanUtils.toBean(pageResult, RentRepairRespVO.class));
     }
 

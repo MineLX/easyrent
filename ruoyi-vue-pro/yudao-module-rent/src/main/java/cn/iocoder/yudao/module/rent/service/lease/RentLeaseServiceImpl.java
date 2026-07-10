@@ -32,8 +32,8 @@ public class RentLeaseServiceImpl implements RentLeaseService {
     }
 
     @Override
-    public PageResult<RentLeaseDO> getLeasePageByTenant(Long tenantId, RentLeasePageReqVO pageReqVO) {
-        return rentLeaseMapper.selectPageByTenant(tenantId, pageReqVO);
+    public PageResult<RentLeaseDO> getLeasePageByRenter(Long renterId, RentLeasePageReqVO pageReqVO) {
+        return rentLeaseMapper.selectPageByRenter(renterId, pageReqVO);
     }
 
     @Override

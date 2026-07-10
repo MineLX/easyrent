@@ -32,7 +32,7 @@ public class RentTenantContractController {
     @Operation(summary = "获得合同列表")
     public CommonResult<PageResult<RentContractRespVO>> getContractPage(@Valid RentContractPageReqVO pageReqVO) {
         Long userId = SecurityFrameworkUtils.getLoginUserId();
-        PageResult<RentContractDO> pageResult = rentContractService.getContractPageByTenant(userId, pageReqVO);
+        PageResult<RentContractDO> pageResult = rentContractService.getContractPageByRenter(userId, pageReqVO);
         return success(BeanUtils.toBean(pageResult, RentContractRespVO.class));
     }
 

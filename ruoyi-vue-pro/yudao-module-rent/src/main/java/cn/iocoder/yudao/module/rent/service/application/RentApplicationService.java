@@ -9,13 +9,13 @@ import javax.validation.Valid;
 
 public interface RentApplicationService {
 
-    Long createApplication(@Valid RentApplicationCreateReqVO createReqVO, Long tenantId);
+    Long createApplication(@Valid RentApplicationCreateReqVO createReqVO, Long renterId);
 
     RentApplicationDO getApplication(Long id);
 
     PageResult<RentApplicationDO> getApplicationPageByLandlord(Long landlordId, RentApplicationPageReqVO pageReqVO);
 
-    PageResult<RentApplicationDO> getApplicationPageByTenant(Long tenantId, RentApplicationPageReqVO pageReqVO);
+    PageResult<RentApplicationDO> getApplicationPageByRenter(Long renterId, RentApplicationPageReqVO pageReqVO);
 
     void approveApplication(Long id);
 

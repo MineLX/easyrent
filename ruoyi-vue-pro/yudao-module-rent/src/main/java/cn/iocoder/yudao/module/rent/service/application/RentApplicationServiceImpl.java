@@ -36,7 +36,7 @@ public class RentApplicationServiceImpl implements RentApplicationService {
             throw exception(HOUSE_NOT_EXISTS);
         }
         RentApplicationDO application = BeanUtils.toBean(createReqVO, RentApplicationDO.class);
-        application.setTenantId(tenantId);
+        application.setRenterId(tenantId);
         application.setLandlordId(house.getLandlordId());
         application.setStatus(RentApplicationStatusEnum.PENDING.getStatus());
         rentApplicationMapper.insert(application);
@@ -54,8 +54,8 @@ public class RentApplicationServiceImpl implements RentApplicationService {
     }
 
     @Override
-    public PageResult<RentApplicationDO> getApplicationPageByTenant(Long tenantId, RentApplicationPageReqVO pageReqVO) {
-        return rentApplicationMapper.selectPageByTenant(tenantId, pageReqVO);
+    public PageResult<RentApplicationDO> getApplicationPageByRenter(Long renterId, RentApplicationPageReqVO pageReqVO) {
+        return rentApplicationMapper.selectPageByRenter(renterId, pageReqVO);
     }
 
     @Override
