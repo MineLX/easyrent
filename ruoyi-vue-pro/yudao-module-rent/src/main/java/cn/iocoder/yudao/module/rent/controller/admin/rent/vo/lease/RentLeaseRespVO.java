@@ -20,7 +20,7 @@ public class RentLeaseRespVO {
     private Long landlordId;
 
     @Schema(description = "租客ID")
-    private Long tenantId;
+    private Long renterId;
 
     @Schema(description = "合同ID")
     private Long contractId;

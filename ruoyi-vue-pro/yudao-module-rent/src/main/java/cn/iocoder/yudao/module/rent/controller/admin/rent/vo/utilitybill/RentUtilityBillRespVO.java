@@ -23,7 +23,7 @@ public class RentUtilityBillRespVO {
     private Long landlordId;
 
     @Schema(description = "租客ID")
-    private Long tenantId;
+    private Long renterId;
 
     @Schema(description = "账单编号")
     private String billNo;

@@ -19,7 +19,7 @@ public class RentApplicationRespVO {
     private Long landlordId;
 
     @Schema(description = "租客ID")
-    private Long tenantId;
+    private Long renterId;
 
     @Schema(description = "申请内容")
     private String content;
