@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.rent.dal.dataobject.contract;
 
 import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.*;
@@ -26,6 +27,7 @@ public class RentContractDO extends BaseDO {
 
     private Long landlordId;
 
+    @TableField("renter_id")
     private Long tenantId;
 
     private Long leaseId;

@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.rent.dal.dataobject.repair;
 
 import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
 import com.baomidou.mybatisplus.annotation.KeySequence;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.*;
@@ -25,6 +26,7 @@ public class RentRepairDO extends BaseDO {
 
     private Long houseId;
 
+    @TableField("renter_id")
     private Long tenantId;
 
     private Long landlordId;
